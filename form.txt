@@ -1,0 +1,4 @@
+Nome cadastrado:   Bento
+Email cadastrado:   MIguel
+Endereço cadastrado:    LAmonica
+Data cadastrada:   5678-12-31
