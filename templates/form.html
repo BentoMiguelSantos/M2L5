@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Formulário | Energia em Casa{% endblock %}
+{% block content %}
+<section class="intro">
+  <span class="eyebrow">Entre em contato</span>
+  <h2>Preencha seus dados</h2>
+  <p>Deixe seus dados para receber informações sobre eficiência energética.</p>
+</section>
+<form action="{{ url_for('submit_form') }}" method="post" class="form">
+  <div class="form__grid">
+    <div class="field">
+      <label for="name">Nome completo</label>
+      <input type="text" name="name" id="name" placeholder="Digite seu nome" autocomplete="name" maxlength="100" required>
+    </div>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input type="email" name="email" id="email" placeholder="voce@exemplo.com" autocomplete="email" maxlength="150" required>
+    </div>
+    <div class="field">
+      <label for="address">Endereço</label>
+      <input type="text" name="address" id="address" placeholder="Digite seu endereço" autocomplete="street-address" maxlength="200" required>
+    </div>
+    <div class="field">
+      <label for="date">Data disponível para contato</label>
+      <input type="date" name="date" id="date" required>
+    </div>
+  </div>
+  <button class="button" type="submit">Enviar formulário</button>
+</form>
+<a class="back-link" href="{{ url_for('index') }}">← Voltar ao início</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Formulário enviado | Energia em Casa{% endblock %}
+{% block content %}
+<section class="result-card">
+  <span class="eyebrow">Envio concluído</span>
+  <h2>Obrigado, {{ name }}!</h2>
+  <p>Recebemos suas informações.</p>
+  <div class="submitted-data">
+    <p><strong>Nome:</strong> {{ name }}</p>
+    <p><strong>E-mail:</strong> {{ email }}</p>
+    <p><strong>Endereço:</strong> {{ address }}</p>
+    <p><strong>Data:</strong> {{ date }}</p>
+  </div>
+  <a class="button" href="{{ url_for('index') }}">Voltar ao início</a>
+</section>
+{% endblock %}

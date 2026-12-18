@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Tamanho da casa | Energia em Casa{% endblock %}
+{% block content %}
+<section class="intro">
+  <span class="eyebrow">Etapa 1 de 3</span>
+  <h2>Qual é o tamanho da sua casa?</h2>
+  <p>Escolha a opção que mais combina com o seu imóvel.</p>
+</section>
+<ul class="list">
+  <li class="list__item">
+    <a href="{{ url_for('lights', size=1) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/home.svg') }}" alt="">
+      <span class="card__title">Casa pequena</span>
+      <span class="card__description">Uma casa compacta.</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('lights', size=2) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/home.svg') }}" alt="">
+      <span class="card__title">Casa média</span>
+      <span class="card__description">Uma casa de tamanho intermediário.</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('lights', size=3) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/home.svg') }}" alt="">
+      <span class="card__title">Casa grande</span>
+      <span class="card__description">Uma casa com mais espaço.</span>
+    </a>
+  </li>
+</ul>
+{% endblock %}

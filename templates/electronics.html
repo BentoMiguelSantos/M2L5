@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Aparelhos eletrônicos | Energia em Casa{% endblock %}
+{% block content %}
+<section class="intro">
+  <span class="eyebrow">Etapa 3 de 3</span>
+  <h2>Quantos aparelhos elétricos você tem?</h2>
+  <p>Considere televisões, computadores, geladeiras e outros aparelhos.</p>
+</section>
+<ul class="list">
+  <li class="list__item">
+    <a href="{{ url_for('end', size=size, lights=lights, device=3) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/battery.svg') }}" alt="">
+      <span class="card__title">3 a 5 aparelhos</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('end', size=size, lights=lights, device=6) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/battery.svg') }}" alt="">
+      <span class="card__title">6 a 8 aparelhos</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('end', size=size, lights=lights, device=10) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/battery.svg') }}" alt="">
+      <span class="card__title">9 ou mais aparelhos</span>
+    </a>
+  </li>
+</ul>
+<a class="back-link" href="{{ url_for('lights', size=size) }}">← Voltar</a>
+{% endblock %}

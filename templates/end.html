@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Resultado | Energia em Casa{% endblock %}
+{% block content %}
+<section class="intro">
+  <span class="eyebrow">Resultado</span>
+  <h2>Estimativa de consumo da sua casa</h2>
+</section>
+<section class="result-card">
+  {% if result <= 150 %}
+    <img class="result__img" src="{{ url_for('static', filename='img/planet_good.svg') }}" alt="Ilustração de um planeta feliz">
+    <h3>Boa eficiência energética!</h3>
+    <p>Com as opções selecionadas, sua estimativa ficou na faixa mais baixa.</p>
+  {% elif result < 300 %}
+    <img class="result__img" src="{{ url_for('static', filename='img/planet_medium.svg') }}" alt="Ilustração de um planeta">
+    <h3>Eficiência intermediária</h3>
+    <p>Alguns hábitos de economia podem ajudar a reduzir o consumo.</p>
+  {% else %}
+    <img class="result__img" src="{{ url_for('static', filename='img/planet_bad.svg') }}" alt="Ilustração de um planeta preocupado">
+    <h3>Consumo estimado elevado</h3>
+    <p>Vale observar os aparelhos e os hábitos de consumo da casa.</p>
+  {% endif %}
+  <p class="result__value">{{ "%.2f"|format(result) }} <span>kWh (estimativa do projeto)</span></p>
+  <a href="{{ url_for('form') }}" class="button">Preencher formulário</a>
+  <a href="{{ url_for('index') }}" class="back-link">Começar novamente</a>
+</section>
+{% endblock %}

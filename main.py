@@ -1,72 +1,101 @@
-# Importações
-from flask import Flask, render_template, request
+from pathlib import Path
+
+from flask import Flask, abort, render_template, request
 
 
-app = Flask(__name__)
+app = Flask(__name__, instance_relative_config=True)
+
+HOUSE_SIZES = {1, 2, 3}
+LIGHT_OPTIONS = {2, 3, 7, 10}
+DEVICE_OPTIONS = {3, 6, 10}
+
 
 def result_calculate(size, lights, device):
-    # Variáveis usadas para o cálculo do consumo dos aparelhos
     home_coef = 100
     light_coef = 0.04
-    devices_coef = 5   
-    return size * home_coef + lights * light_coef + device * devices_coef 
+    devices_coef = 5
 
-# Primeira página
-@app.route('/')
+    return round(
+        size * home_coef + lights * light_coef + device * devices_coef,
+        2
+    )
+
+
+@app.route("/")
 def index():
-    return render_template('index.html')
-# Segunda página
-@app.route('/<size>')
+    return render_template("index.html")
+
+
+@app.route("/<int:size>")
 def lights(size):
-    return render_template(
-                            'lights.html', 
-                            size=size
-                           )
+    if size not in HOUSE_SIZES:
+        abort(404)
 
-# Terceira página
-@app.route('/<size>/<lights>')
+    return render_template("lights.html", size=size)
+
+
+@app.route("/<int:size>/<int:lights>")
 def electronics(size, lights):
+    if size not in HOUSE_SIZES or lights not in LIGHT_OPTIONS:
+        abort(404)
+
     return render_template(
-                            'electronics.html',                           
-                            size = size, 
-                            lights = lights                           
-                           )
+        "electronics.html",
+        size=size,
+        lights=lights
+    )
 
-# Cálculo
-@app.route('/<size>/<lights>/<device>')
+
+@app.route("/<int:size>/<int:lights>/<int:device>")
 def end(size, lights, device):
-    return render_template('end.html', 
-                            result=result_calculate(int(size),
-                                                    int(lights), 
-                                                    int(device)
-                                                    )
-                        )
-# O formulário
-@app.route('/form')
+    if (
+        size not in HOUSE_SIZES
+        or lights not in LIGHT_OPTIONS
+        or device not in DEVICE_OPTIONS
+    ):
+        abort(404)
+
+    result = result_calculate(size, lights, device)
+    return render_template("end.html", result=result)
+
+
+@app.route("/form")
 def form():
-    return render_template('form.html')
+    return render_template("form.html")
 
-# Resultados do formulário
-@app.route('/submit', methods=['POST'])
+
+@app.route("/submit", methods=["POST"])
 def submit_form():
-    # Declarar variáveis para a coleta dos dados
-    name = request.form['name']
-    email = request.form['email']
-    address = request.form['address']
-    date = request.form['date']
+    name = " ".join(request.form.get("name", "").split())
+    email = " ".join(request.form.get("email", "").split())
+    address = " ".join(request.form.get("address", "").split())
+    date = request.form.get("date", "").strip()
 
-    with open('form.txt', 'w', encoding='utf-8') as f:
-            f.write("Nome cadastrado:   " + name + '\n')
-            f.write("Email cadastrado:   " + email + '\n')
-            f.write("Endereço cadastrado:    " + address + '\n')
-            f.write("Data cadastrada:   " + date + '\n')
-    # Aqui você pode salvar os dados ou enviá-los por email
-    return render_template('form_result.html', 
-                           # Coloque as variáveis aqui
-                           name=name,
-                           email=email,
-                           address=address,
-                           date=date
-                           )
+    if not all((name, email, address, date)):
+        abort(400)
 
-app.run(debug=True)
+    if "@" not in email or "." not in email.rsplit("@", 1)[-1]:
+        abort(400)
+
+    # Personal information stays outside the tracked project files.
+    instance_dir = Path(app.instance_path)
+    instance_dir.mkdir(parents=True, exist_ok=True)
+
+    with (instance_dir / "form.txt").open("a", encoding="utf-8") as file:
+        file.write(f"Nome: {name}\n")
+        file.write(f"Email: {email}\n")
+        file.write(f"Endereço: {address}\n")
+        file.write(f"Data: {date}\n")
+        file.write("---\n")
+
+    return render_template(
+        "form_result.html",
+        name=name,
+        email=email,
+        address=address,
+        date=date
+    )
+
+
+if __name__ == "__main__":
+    app.run(debug=False)

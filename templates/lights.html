@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Quantidade de lâmpadas | Energia em Casa{% endblock %}
+{% block content %}
+<section class="intro">
+  <span class="eyebrow">Etapa 2 de 3</span>
+  <h2>Quantas lâmpadas existem na sua casa?</h2>
+  <p>Selecione a faixa que mais se aproxima da quantidade.</p>
+</section>
+<ul class="list">
+  <li class="list__item">
+    <a href="{{ url_for('electronics', size=size, lights=3) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/light.svg') }}" alt="">
+      <span class="card__title">2 a 3 lâmpadas</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('electronics', size=size, lights=7) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/light.svg') }}" alt="">
+      <span class="card__title">4 a 7 lâmpadas</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('electronics', size=size, lights=10) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/light.svg') }}" alt="">
+      <span class="card__title">8 ou mais lâmpadas</span>
+    </a>
+  </li>
+  <li class="list__item">
+    <a href="{{ url_for('electronics', size=size, lights=2) }}">
+      <img class="item__img" src="{{ url_for('static', filename='img/light.svg') }}" alt="">
+      <span class="card__title">Poucas lâmpadas econômicas</span>
+    </a>
+  </li>
+</ul>
+<a class="back-link" href="{{ url_for('index') }}">← Voltar</a>
+{% endblock %}

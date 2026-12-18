@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b7654">
+  <title>{% block title %}Calculadora de eficiência energética{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="header__content">
+      <a class="brand" href="{{ url_for('index') }}">Energia em Casa</a>
+      <div class="header__text">
+        <h1>Use energia de forma inteligente</h1>
+        <p>Descubra uma estimativa do consumo da sua casa.</p>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <p>Projeto educativo de eficiência energética.</p>
+  </footer>
+</body>
+</html>
